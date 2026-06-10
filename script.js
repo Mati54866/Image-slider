@@ -1,36 +1,40 @@
-const mybox = document.getElementById(`mybox`);
-const moveAmount = 10;
-let x = 0;
-let y = 0;
+const slides = document.querySelectorAll(".slides img");
+let slideIndex = 0;
+let intervalId = null;
 
-document.addEventListener(`keydown`, (e) => {
-  mybox.textContent = `🥰`;
-  mybox.style.backgroundColor = `tomato`;
-});
-document.addEventListener(`keyup`, (e) => {
-  mybox.textContent = `🤩`;
-  mybox.style.backgroundColor = `lightblue`;
-});
+document.addEventListener("DOMContentLoaded", initializeSlider);
 
-document.addEventListener(`keydown`, (e) => {
-  if (e.key.startsWith(`Arrow`)) {
-    event.preventDefault();
-
-    switch (e.key) {
-      case `ArrowUp`:
-        y -= moveAmount;
-        break;
-      case `ArrowDown`:
-        y += moveAmount;
-        break;
-      case `ArrowLeft`:
-        x -= moveAmount;
-        break;
-      case `ArrowRight`:
-        x += moveAmount;
-        break;
-    }
-    mybox.style.top = `${y}px`;
-    mybox.style.left = `${x}px`;
+function initializeSlider() {
+  if (slides.length > 0) {
+    slides[slideIndex].classList.add("displaySlide");
+    intervalId = setInterval(nextSlide, 5000); // Automatically advance every 5 seconds
   }
-});
+}
+
+function showSlides(index) {
+  if (index >= slides.length) {
+    slideIndex = 0; // Loop back to the first slide
+  } else if (index < 0) {
+    slideIndex = slides.length - 1; // Loop to the last slide
+  }
+
+  slides.forEach((slide) => {
+    slide.classList.remove("displaySlide");
+  });
+
+  slides[slideIndex].classList.add("displaySlide");
+}
+
+function prevSlide() {
+  clearInterval(intervalId); // Stop auto-slide when navigating manually
+  slideIndex--;
+  showSlides(slideIndex);
+  intervalId = setInterval(nextSlide, 5000); // Restart auto-slide
+}
+
+function nextSlide() {
+  clearInterval(intervalId); // Stop auto-slide when navigating manually
+  slideIndex++;
+  showSlides(slideIndex);
+  intervalId = setInterval(nextSlide, 5000); // Restart auto-slide
+}
